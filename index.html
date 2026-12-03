@@ -4,15 +4,43 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RealRecon</title>
+  <meta name="description" content="RealRecon: Learning 3D Reconstruction on Real-World Data">
+  <title>RealRecon: Learning 3D Reconstruction on Real-World Data</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛋️</text></svg>">
+  <!-- og:image = teaser_poster.jpg, the hero placeholder (see the TODO at the hero section). -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="RealRecon: Learning 3D Reconstruction on Real-World Data">
+  <meta property="og:description" content="Training a scene-level generative 3D reconstruction model on real-world data.">
+  <meta property="og:url" content="https://nicolasvonluetzow.github.io/RealRecon/">
+  <meta property="og:image" content="https://nicolasvonluetzow.github.io/RealRecon/static/images/teaser_poster.jpg">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.1/css/bulma.min.css">
   <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/viewer.css">
 
   <style>
     body { font-family: 'Noto Sans', sans-serif; }
-    .publication-title { font-family: 'Google Sans', sans-serif; }
+    .publication-title, .teaser { font-family: 'Google Sans', sans-serif; }
+    @media screen and (max-width: 768px) {
+      .publication-title.is-1 { font-size: 2rem; }
+    }
+    .link-block a { margin-top: 5px; margin-bottom: 5px; }
+    .teaser .hero-body { padding-top: 0; padding-bottom: 3rem; }
+    .publication-video {
+      position: relative; width: 100%; height: 0; padding-bottom: 56.25%;
+      overflow: hidden; border-radius: 10px;
+    }
+    .publication-video iframe,
+    .publication-video .video-placeholder {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    }
+    .video-placeholder {
+      display: flex; align-items: center; justify-content: center;
+      background: #f2f2f2; color: #888; font-size: 1.1rem;
+    }
   </style>
 </head>
 
@@ -20,29 +48,241 @@
 <nav id="research-nav" aria-label="main navigation"></nav>
 <script src="https://nicolasvonluetzow.github.io/research-nav.js" defer></script>
 
+
+<!-- ==================== TITLE ==================== -->
 <section class="hero">
   <div class="hero-body">
     <div class="container is-max-desktop has-text-centered">
-      <h1 class="title is-1 publication-title">RealRecon: Project Title</h1>
-      <h2 class="title is-5 publication-title">Venue</h2>
-      <div class="is-size-5">Authors</div>
+      <h1 class="title is-1 publication-title">RealRecon: Learning 3D Reconstruction on Real-World Data</h1>
+      <div class="is-size-5 publication-authors">
+        <span class="author-block"><a href="https://nicolasvonluetzow.github.io/">Nicolas von Lützow</a>,</span>
+        <span class="author-block"><a href="https://kasothaphie.github.io/">Katharina Schmid</a>,</span>
+        <span class="author-block"><a href="https://www.niessnerlab.org/members/matthias_niessner/profile.html">Matthias Nießner</a></span>
+      </div>
       <div class="is-size-5">Technical University of Munich</div>
+
+      <div class="publication-links" style="margin-top: 1.5rem;">
+        <!-- TODO: Paper and arXiv are greyed out until the paper is on arXiv. To enable one: add href="..." and remove
+             `disabled aria-disabled="true" title="Coming soon"`. -->
+        <span class="link-block">
+          <!-- TODO: href="https://arxiv.org/pdf/XXXX.XXXXX" -->
+          <a class="button is-normal is-rounded is-dark" disabled aria-disabled="true" title="Coming soon">
+            <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span>
+          </a>
+        </span>
+        <span class="link-block">
+          <!-- TODO: href="https://arxiv.org/abs/XXXX.XXXXX" -->
+          <a class="button is-normal is-rounded is-dark" disabled aria-disabled="true" title="Coming soon">
+            <span class="icon"><i class="ai ai-arxiv"></i></span><span>arXiv</span>
+          </a>
+        </span>
+        <span class="link-block">
+          <a class="button is-normal is-rounded is-dark" href="https://youtu.be/1VNctDxPT3s">
+            <span class="icon"><i class="fab fa-youtube"></i></span><span>Video</span>
+          </a>
+        </span>
+        <span class="link-block">
+          <!-- Active already so people can star the repo before the code is out.
+               TODO: the repo must be public at website release, or this link 404s for visitors.
+               TODO: drop " (coming soon)" once the code is released. -->
+          <a class="button is-normal is-rounded is-dark" href="https://github.com/nicolasvonluetzow/RealRecon">
+            <span class="icon"><i class="fab fa-github"></i></span><span>Code (coming soon)</span>
+          </a>
+        </span>
+      </div>
     </div>
   </div>
 </section>
 
+
+<!-- ==================== TEASER VIDEO ==================== -->
+<!-- TODO: placeholder. teaser_poster.jpg is the static 5-way split (Geometry | Baked RGB | Base Color | Roughness |
+     Metallic) that ends the hero clip. Replace the <img> with the hero video once it is rendered:
+     re-encode it for the web (~5 MB, e.g. libx264 -crf 28 -preset slow -an -movflags +faststart), save it as
+     static/videos/teaser.mp4, re-extract teaser_poster.jpg from it (also the og:image above), check the caption, and use
+      <video autoplay muted loop playsinline preload="auto" poster="static/images/teaser_poster.jpg"
+             style="width: 100%; border-radius: 8px;">
+        <source src="static/videos/teaser.mp4" type="video/mp4">
+      </video>
+-->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <img src="static/images/teaser_poster.jpg" style="display: block; width: 100%; border-radius: 8px;"
+           alt="A reconstructed office shown in five slices: geometry, baked RGB texture, base color, roughness and metallic.">
+
+      <h2 class="subtitle has-text-centered" style="margin-top: 0.5rem;">
+        From posed images, RealRecon reconstructs complete scenes with detailed geometry, an RGB texture with
+        baked-in lighting, and PBR materials that can be relit.
+      </h2>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==================== ABSTRACT ==================== -->
 <section class="section">
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
-          <p>Abstract coming soon.</p>
+          <p>
+            3D generative models reconstruct complete and detailed geometry from a handful of images, yet they learn
+            almost exclusively from synthetic data, since real-world captures are incomplete and cannot trivially serve
+            as targets for denoising-based training.
+            We present RealRecon, which facilitates training a scene-level generative 3D reconstruction model on
+            real-world data.
+            A teacher trained on synthetic scenes with simulated scans completes real-world scans.
+            A student is then trained on the completed scenes for 3D reconstruction from posed images, exposing it to
+            real-world images and geometry.
+            RealRecon outperforms state-of-the-art baselines for scene reconstruction on real-world datasets, and its
+            teacher those for scan completion.
+            For appearance, a single texture model generates physically based materials together with an RGB texture
+            that bakes the lighting of the capture.
+            Unlike materials, this texture can be supervised from real images, so that appearance is trained on
+            real-world data too, and it matches the captures more closely than relit materials.
+          </p>
         </div>
       </div>
     </div>
   </div>
 </section>
+
+
+<!-- ==================== YOUTUBE VIDEO ==================== -->
+<section class="section" id="video" style="padding-top: 0;">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Video</h2>
+        <div class="publication-video">
+          <iframe src="https://www.youtube.com/embed/1VNctDxPT3s"
+                  title="YouTube video player" frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==================== METHOD ==================== -->
+<!-- Figure: the paper's method overview at 300 DPI, trimmed, scaled to 2000 px wide. -->
+<section class="section" id="method">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Method Overview</h2>
+      </div>
+    </div>
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <img src="static/images/method_overview.jpg" loading="lazy" style="width: 100%; max-width: 1200px;"
+             alt="Overview of RealRecon: (1) occupancy and shape teachers trained on synthetic scenes with simulated scans,
+                  (2) the teachers complete real laser scans into pseudo ground truth, (3) image-conditioned students
+                  and the RGB + PBR texture model trained on these targets together with synthetic scenes.">
+      </div>
+    </div>
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <div class="content has-text-justified">
+          <p>
+            <b>1. Teacher Training.</b>
+            Real-world scans cannot directly serve as training targets, since they miss every surface the scanner did
+            not observe.
+            We therefore first train occupancy and shape teachers on synthetic scenes, where complete geometry is
+            available, using simulated scans.
+            The teachers are conditioned on the encoded scan rays and on image features lifted into 3D.
+          </p>
+          <p>
+            <b>2. Pseudo Ground Truth for Real Scans.</b>
+            Applied to real-world laser scans, the teachers complete the unobserved regions while staying faithful to
+            the observed ones; completions that disagree with the scan are discarded.
+            Projecting all images onto the completed geometry adds an RGB texture target.
+          </p>
+          <p>
+            <b>3. Student Training.</b>
+            Image-conditioned students are trained on these real-world targets together with synthetic scenes, so that
+            they reconstruct complete scenes from posed images alone while being exposed to real-world images and
+            geometry.
+            A single texture model jointly generates PBR materials and an RGB texture with baked-in lighting: the
+            materials are learned from synthetic data, while the baked texture is also supervised with real images.
+            At inference, whole scenes are generated as overlapping chunks of a fixed metric size.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==================== INTERACTIVE RESULTS ==================== -->
+<!-- Images come from static/viewer/ (built by `node tools/build_viewer.mjs` from renders/, see the script header). -->
+<!-- Scan completion: fixed Scan Mesh | Teacher sliders. Images prepared with tools/prep_completion.py. -->
+<section class="section" id="teacher">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Teacher: Completing Real Scans</h2>
+      </div>
+    </div>
+    <div class="rr-viewer" data-viewer="completion"></div>
+  </div>
+</section>
+
+<section class="section" id="geometry">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Student: Geometry from Images</h2>
+      </div>
+    </div>
+    <div class="rr-viewer" data-viewer="geometry"></div>
+  </div>
+</section>
+
+<section class="section" id="appearance">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Texture: Baked RGB and PBR Materials</h2>
+      </div>
+    </div>
+    <div class="rr-viewer" data-viewer="appearance"></div>
+  </div>
+</section>
+
+<!-- ==================== BIBTEX ==================== -->
+<!-- TODO: replace the TODO below with the BibTeX entry once the paper is on arXiv, e.g.
+     @article{vonluetzow2026realrecon,
+       title={RealRecon: Learning 3D Reconstruction on Real-World Data},
+       author={von L{\"u}tzow, Nicolas and Schmid, Katharina and Nie{\ss}ner, Matthias},
+       journal={arXiv preprint arXiv:XXXX.XXXXX},
+       year={2026}
+     }
+     Keep the entry lean (title, author, journal/booktitle, year); if the paper is later accepted, switch to
+     @inproceedings with the venue as booktitle. -->
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <div style="position: relative;">
+      <pre id="bibtex-code" style="background: #f5f5f5; border-radius: 6px; padding: 1.25rem; font-size: 0.85rem; overflow-x: auto;">TODO</pre>
+      <button id="bibtex-copy-btn" onclick="
+        navigator.clipboard.writeText(document.getElementById('bibtex-code').innerText);
+        this.textContent = 'Copied!';
+        setTimeout(() => this.textContent = 'Copy', 2000);
+      " style="position: absolute; top: 0.75rem; right: 0.75rem; padding: 0.3rem 0.75rem; font-size: 0.8rem; cursor: pointer; border: 1px solid #ccc; border-radius: 4px; background: #fff;">Copy</button>
+    </div>
+  </div>
+</section>
+
+
+<script src="static/viewer/manifest.js"></script>
+<script src="static/js/viewer.js"></script>
+
 
 </body>
 </html>

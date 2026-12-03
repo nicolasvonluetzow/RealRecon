@@ -1,0 +1,151 @@
+/* Interactive result viewers (static/js/viewer.js) */
+
+/* Reserve space before the viewer is built (it starts when scrolled near) so the page doesn't jump. */
+.rr-viewer:empty { aspect-ratio: 16 / 9; border-radius: 8px; background: #f2f2f2; }
+
+.rr-scenes {
+  display: flex;
+  justify-content: safe center; /* centered; falls back to start-aligned (scrollable) when the row overflows */
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+.rr-scene {
+  flex: 0 0 auto;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+  text-align: center;
+  opacity: 0.65;
+  transition: opacity 0.15s;
+}
+.rr-scene:hover, .rr-scene.is-selected { opacity: 1; }
+.rr-scene.is-selected { border-color: #363636; }
+/* Same height for all thumbnails; viewer.js sets each one's aspect ratio, which gives its width. */
+.rr-scene img {
+  display: block;
+  height: clamp(50px, 15vw, 73px);
+  width: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #f2f2f2;
+}
+
+.rr-stage {
+  position: relative;
+  width: 100%;              /* width and aspect ratio are set per scene by viewer.js */
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #f2f2f2;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.rr-stage:focus { outline: none; }
+.rr-stage:focus-visible { box-shadow: 0 0 0 3px rgba(50, 115, 220, 0.4); }
+.rr-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.rr-slider { cursor: ew-resize; touch-action: pan-y; }
+.rr-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: #fff;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+}
+.rr-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+.rr-knob::before, .rr-knob::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  margin-top: -5px;
+  border: 5px solid transparent;
+}
+.rr-knob::before { left: 5px; border-right-color: #555; }
+.rr-knob::after { right: 5px; border-left-color: #555; }
+
+.rr-label {
+  position: absolute;
+  bottom: 0.6rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #363636;
+  font-size: 0.85rem;
+  pointer-events: none;
+}
+.rr-label-left { left: 0.6rem; }
+.rr-label-right { right: 0.6rem; }
+
+.rr-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+.rr-sides {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+.rr-side { justify-content: center; }
+.rr-side-label { width: 2.6rem; text-align: right; }
+.rr-chip[disabled] { visibility: visible; }
+.rr-chip { margin: 0 !important; }
+.rr-group-label {
+  font-size: 0.8rem;
+  color: #7a7a7a;
+  margin-right: 0.2rem;
+}
+.rr-groups {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: 0.75rem;
+}
+.rr-group .rr-group-label { display: block; margin-bottom: 0.25rem; text-align: left; }
+
+/* Completion grid: two cards per row, one on phones. Cards in a row align at the top. */
+.rr-viewer[data-viewer="completion"]:empty { aspect-ratio: 2 / 1; }
+.rr-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 1.25rem;
+  align-items: start;
+}
+@media screen and (max-width: 768px) {
+  .rr-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.rr-card { margin: 0; }
+.rr-card .rr-stage { background: #fff; }
+.rr-card .rr-slider .rr-label { background: rgba(235, 235, 235, 0.95); }
+.rr-card .rr-photo { margin-bottom: 0.4rem; }
+
