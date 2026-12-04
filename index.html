@@ -7,7 +7,7 @@
   <meta name="description" content="RealRecon: Learning 3D Reconstruction on Real-World Data">
   <title>RealRecon: Learning 3D Reconstruction on Real-World Data</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛋️</text></svg>">
-  <!-- og:image = teaser_poster.jpg, the hero placeholder (see the TODO at the hero section). -->
+  <!-- og:image = teaser_poster.jpg, the last frame of the hero video. -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="RealRecon: Learning 3D Reconstruction on Real-World Data">
   <meta property="og:description" content="Training a scene-level generative 3D reconstruction model on real-world data.">
@@ -33,13 +33,8 @@
       position: relative; width: 100%; height: 0; padding-bottom: 56.25%;
       overflow: hidden; border-radius: 10px;
     }
-    .publication-video iframe,
-    .publication-video .video-placeholder {
+    .publication-video iframe {
       position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-    }
-    .video-placeholder {
-      display: flex; align-items: center; justify-content: center;
-      background: #f2f2f2; color: #888; font-size: 1.1rem;
     }
   </style>
 </head>
@@ -62,17 +57,13 @@
       <div class="is-size-5">Technical University of Munich</div>
 
       <div class="publication-links" style="margin-top: 1.5rem;">
-        <!-- TODO: Paper and arXiv are greyed out until the paper is on arXiv. To enable one: add href="..." and remove
-             `disabled aria-disabled="true" title="Coming soon"`. -->
         <span class="link-block">
-          <!-- TODO: href="https://arxiv.org/pdf/XXXX.XXXXX" -->
-          <a class="button is-normal is-rounded is-dark" disabled aria-disabled="true" title="Coming soon">
+          <a class="button is-normal is-rounded is-dark" href="https://arxiv.org/pdf/2612.06201">
             <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span>
           </a>
         </span>
         <span class="link-block">
-          <!-- TODO: href="https://arxiv.org/abs/XXXX.XXXXX" -->
-          <a class="button is-normal is-rounded is-dark" disabled aria-disabled="true" title="Coming soon">
+          <a class="button is-normal is-rounded is-dark" href="https://arxiv.org/abs/2612.06201">
             <span class="icon"><i class="ai ai-arxiv"></i></span><span>arXiv</span>
           </a>
         </span>
@@ -96,20 +87,15 @@
 
 
 <!-- ==================== TEASER VIDEO ==================== -->
-<!-- TODO: placeholder. teaser_poster.jpg is the static 5-way split (Geometry | Baked RGB | Base Color | Roughness |
-     Metallic) that ends the hero clip. Replace the <img> with the hero video once it is rendered:
-     re-encode it for the web (~5 MB, e.g. libx264 -crf 28 -preset slow -an -movflags +faststart), save it as
-     static/videos/teaser.mp4, re-extract teaser_poster.jpg from it (also the og:image above), check the caption, and use
-      <video autoplay muted loop playsinline preload="auto" poster="static/images/teaser_poster.jpg"
-             style="width: 100%; border-radius: 8px;">
-        <source src="static/videos/teaser.mp4" type="video/mp4">
-      </video>
--->
+<!-- teaser.mp4: the square social clip, 720x720, libx264 -crf 25 -preset slow -an -movflags +faststart.
+     teaser_poster.jpg (also the og:image above): its last frame, four relit scenes. -->
 <section class="hero teaser">
   <div class="container is-max-desktop">
     <div class="hero-body">
-      <img src="static/images/teaser_poster.jpg" style="display: block; width: 100%; border-radius: 8px;"
-           alt="A reconstructed office shown in five slices: geometry, baked RGB texture, base color, roughness and metallic.">
+      <video autoplay muted loop playsinline preload="auto" poster="static/images/teaser_poster.jpg"
+             style="display: block; width: min(100%, 560px, calc(100vh - 24px)); aspect-ratio: 1 / 1; margin: 0 auto; border-radius: 8px;">
+        <source src="static/videos/teaser.mp4" type="video/mp4">
+      </video>
 
       <h2 class="subtitle has-text-centered" style="margin-top: 0.5rem;">
         From posed images, RealRecon reconstructs complete scenes with detailed geometry, an RGB texture with
@@ -256,20 +242,18 @@
 </section>
 
 <!-- ==================== BIBTEX ==================== -->
-<!-- TODO: replace the TODO below with the BibTeX entry once the paper is on arXiv, e.g.
-     @article{vonluetzow2026realrecon,
-       title={RealRecon: Learning 3D Reconstruction on Real-World Data},
-       author={von L{\"u}tzow, Nicolas and Schmid, Katharina and Nie{\ss}ner, Matthias},
-       journal={arXiv preprint arXiv:XXXX.XXXXX},
-       year={2026}
-     }
-     Keep the entry lean (title, author, journal/booktitle, year); if the paper is later accepted, switch to
+<!-- Keep the entry lean (title, author, journal/booktitle, year); if the paper is later accepted, switch to
      @inproceedings with the venue as booktitle. -->
 <section class="section" id="BibTeX">
   <div class="container is-max-desktop content">
     <h2 class="title">BibTeX</h2>
     <div style="position: relative;">
-      <pre id="bibtex-code" style="background: #f5f5f5; border-radius: 6px; padding: 1.25rem; font-size: 0.85rem; overflow-x: auto;">TODO</pre>
+      <pre id="bibtex-code" style="background: #f5f5f5; border-radius: 6px; padding: 1.25rem; font-size: 0.85rem; overflow-x: auto;">@article{vonluetzow2026realrecon,
+  title={RealRecon: Learning 3D Reconstruction on Real-World Data},
+  author={von L{\"u}tzow, Nicolas and Schmid, Katharina and Nie{\ss}ner, Matthias},
+  journal={arXiv preprint arXiv:2612.06201},
+  year={2026}
+}</pre>
       <button id="bibtex-copy-btn" onclick="
         navigator.clipboard.writeText(document.getElementById('bibtex-code').innerText);
         this.textContent = 'Copied!';
